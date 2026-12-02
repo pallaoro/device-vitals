@@ -142,7 +142,7 @@ report() {
 		fi
 		local raw="$HOME/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"
 		if [ -f "$raw" ]; then
-			echo "  - Docker's disk image takes $(human "$(size_kb "$raw")"). See \`vitals.sh space\`."
+			echo "  - Docker's disk image takes $(human "$(size_kb "$raw")"). The space listing shows what Docker can give back."
 			found=1
 		fi
 	else
@@ -228,7 +228,7 @@ space_rows() {
 	if docker_up; then
 		local bc
 		bc=$(limit 10 docker system df --format '{{.Type}}\t{{.Size}}' 2>/dev/null | awk -F'\t' '/Build Cache/ {print $2}')
-		[ -n "$bc" ] && note tool "docker build cache ($bc)" "docker builder prune -af (on macOS the space comes back once Docker releases it, sometimes only after quitting Docker)"
+		[ -n "$bc" ] && [ "$bc" != "0B" ] && note tool "docker build cache ($bc)" "docker builder prune -af (on macOS the space comes back once Docker releases it, sometimes only after quitting Docker)"
 		note ask "docker images" "docker images, then docker rmi the ones you don't need"
 		note never "docker volumes" "they hold data (databases): remove one only by name, on purpose"
 	elif command -v docker >/dev/null 2>&1 && pgrep -f 'com.docker.backend|dockerd' >/dev/null; then

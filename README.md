@@ -96,8 +96,9 @@ It adds two read-only tools, `vitals_report` and `vitals_space`, which run the s
 There is no delete tool on purpose: Claude shows you what could go and the command for it,
 and deleting stays your step.
 
-The first time it measures a folder macOS protects, such as Downloads, macOS asks whether
-Claude may access it. Saying no only leaves that folder out of the list.
+When it measures a folder macOS protects, such as Downloads, macOS may ask whether Claude
+may access it. If you say no, that folder is left out of the list, or shows only the part
+macOS let it read.
 
 Other MCP clients, from a clone:
 
