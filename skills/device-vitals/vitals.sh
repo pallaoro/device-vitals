@@ -45,6 +45,7 @@ newest() {
 # as docker ignore SIGALRM, so a watchdog sends TERM, then KILL. A half-started Docker
 # Desktop makes `docker info` hang forever.
 limit() {
+	if ! command -v perl >/dev/null 2>&1; then shift; "$@"; return; fi
 	perl -e '$n = shift; $p = fork; if (!$p) { exec @ARGV; exit 127 }
 		$SIG{ALRM} = sub { kill "TERM", $p; sleep 1; kill "KILL", $p; exit 124 };
 		alarm $n; waitpid($p, 0); exit($? >> 8)' "$@"
@@ -241,6 +242,8 @@ space_rows() {
 	if [ -n "$root" ]; then
 		local in_use d kb last idle users
 		in_use=$(cwds)
+		local projects
+		projects=$(printf "%s\n" "$in_use" | sed 's/[\/.]/-/g' | sort -u)
 		for d in "$root"/*/; do
 			[ -d "$d" ] || continue
 			d=${d%/}
@@ -248,11 +251,15 @@ space_rows() {
 			[ "$kb" -gt 102400 ] || continue
 			last=$(newest "$d")
 			idle=$(( ( $(date +%s) - ${last:-0} ) / 60 ))
-			users=$(printf "%s\n" "$in_use" | grep -cF "$d")
+			# A session works in its project, not in its temp folder. The folder is named after
+			# the project's path with / and . turned into -, so match it against every
+			# process's working directory encoded the same way.
+			users=$(printf "%s\n" "$projects" | grep -cxF -e "${d##*/}")
+			users=$(( users + $(printf "%s\n" "$in_use" | grep -cF "$d/") ))
 			if [ "$users" -eq 0 ] && [ "$idle" -gt 60 ]; then
-				row "$kb" ask "$d" "Claude Code session temp, idle ${idle} min, no process in it: delete if that session is done"
+				row "$kb" ask "$d" "Claude Code session temp, idle ${idle} min, no running process in its project: delete if that session is done"
 			else
-				row "$kb" never "$d" "Claude Code session temp, in use (written ${idle} min ago, ${users} processes inside)"
+				row "$kb" never "$d" "Claude Code session temp, its session is still running in its project (last write ${idle} min ago)"
 			fi
 		done
 	fi

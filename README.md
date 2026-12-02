@@ -6,28 +6,32 @@ One read-only shell script for macOS and Linux, plus an agent skill that tells a
 agent (Claude Code, Codex, Cursor, OpenCode, or anything that reads `SKILL.md`) how to act
 on it without deleting the wrong thing.
 
-A Mac that was filling up (app names shortened):
+A real run on a Mac that keeps filling up:
 
 ```
 $ vitals.sh
-Disk    0.54 GB free of 460.43 GB (/System/Volumes/Data)
-Trend   losing 92 MB a minute (measured over 15s)
-Swap    5120.00M used of 5120.00M, 1003 MB more than 15s ago
-Memory  54% free
+Disk    2.88 GB free of 460.43 GB (/System/Volumes/Data)
+Trend   losing 7 MB a minute (measured over 15s)
+Swap    4043.50M used of 5120.00M
+Memory  65% free
 
 Biggest memory users (helpers counted with their app)
-   10420 MB  Google Chrome.app
-    4291 MB  Electron.app
-    1213 MB  Spotify.app
-     ...
+   10989 MB  Google Chrome.app
+    4968 MB  claude
+    4499 MB  Ateam.app
+    1146 MB  next-server (v15.5.23)
+    1036 MB  Spotify.app
+     969 MB  codex
+     729 MB  node
+     559 MB  Granola.app
 
 Suspects
-  - Swap grew 1003 MB while sampling. Memory pressure is taking the space
-    (macOS keeps swap on this same disk).
-    Quit the biggest memory users above; deleting files won't stop it.
   - A macOS update was being fetched in the last 24 h. Its size needs admin rights to read.
+    To pause: System Settings > General > Software Update > (i) next to Automatic Updates.
+  - macOS holds an update snapshot (tmutil listlocalsnapshots /). It goes once the update installs.
+  - Docker's disk image takes 6.3 GB. See `vitals.sh space`.
 
-Verdict: critical, under 0.5 GB free. Near zero, shells and agent tools stop starting. Free space now.
+Verdict: low, under 3 GB free. Builds and installs may fail.
 ```
 
 ## Why
@@ -67,8 +71,8 @@ ssh my-server 'bash -s space' < skills/device-vitals/vitals.sh
 |---|---|
 | safe | A cache its tool recreates on demand |
 | tool | Prune it with its own command (`pnpm store prune`, `apt-get clean`, ...) |
-| ask | Yours to decide: Downloads, Trash, browser cache, Docker images, an agent session's temp folder |
-| never | Holds data or is in use: Docker volumes, a folder a process is working in |
+| ask | Yours to decide: Downloads, Trash, browser cache, Docker images, the temp folder of an agent session that has ended |
+| never | Holds data or is in use: Docker volumes, the temp folder of an agent session still running |
 
 The script never deletes anything.
 

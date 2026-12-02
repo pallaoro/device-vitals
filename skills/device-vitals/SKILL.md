@@ -65,8 +65,10 @@ These were each measured with `df` after the fact:
   rights or Xcode > Settings > Components. Erasing simulators frees little: their data is
   clones of the runtime.
 - **A coding agent's temp folder** (`/private/tmp/claude-<uid>/...`) can hold gigabytes of
-  downloads. It is only safe to delete once its session has ended: the list marks a folder
-  with no process inside and no writes for an hour as `ask`, never as `safe`.
+  downloads. It is only safe to delete once its session has ended. A session works in its
+  project folder, not its temp folder, so the list matches the temp folder's name (the
+  project path with `/` and `.` turned into `-`) against running processes. A folder whose
+  project has no running process and no writes for an hour is `ask`, never `safe`.
 - **An app's memory is the sum of its helpers.** A browser with 40 tabs shows as dozens of
   processes; the report adds them up per app.
 
