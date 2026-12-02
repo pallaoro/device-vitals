@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.3",
+  "name": "device-vitals",
+  "display_name": "Device Vitals",
+  "version": "0.1.0",
+  "description": "Why is this Mac running out of disk or memory, and what can safely go. Read-only: it never deletes anything.",
+  "long_description": "Samples free disk space and swap to tell \"something is writing\" from \"memory pressure is filling the disk\", names the apps using the most memory, spots a macOS update download or Docker's disk image, and lists what could be deleted, biggest first, sorted by how safe that is. It never deletes anything itself.",
+  "author": { "name": "Riccardo Pallaoro", "url": "https://github.com/pallaoro" },
+  "repository": { "type": "git", "url": "https://github.com/pallaoro/device-vitals" },
+  "homepage": "https://github.com/pallaoro/device-vitals",
+  "license": "MIT",
+  "keywords": ["disk", "memory", "swap", "cleanup", "macos"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "vitals_report", "description": "Free disk and its trend, swap, memory, the biggest memory users, and the likely cause of a filling disk" },
+    { "name": "vitals_space", "description": "What could be deleted to free space, biggest first, each marked safe, tool, ask or never" }
+  ],
+  "compatibility": {
+    "platforms": ["darwin"],
+    "runtimes": { "node": ">=20.0.0" }
+  }
+}

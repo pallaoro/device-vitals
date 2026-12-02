@@ -2,9 +2,9 @@
 
 Why is this machine running out of disk or memory, and what can safely go?
 
-One read-only shell script for macOS and Linux, plus an agent skill that tells a coding
-agent (Claude Code, Codex, Cursor, OpenCode, or anything that reads `SKILL.md`) how to act
-on it without deleting the wrong thing.
+One read-only shell script for macOS and Linux, an agent skill that tells a coding agent
+(Claude Code, Codex, Cursor, OpenCode, or anything that reads `SKILL.md`) how to act on it
+without deleting the wrong thing, and a one-click Claude Desktop extension.
 
 A real run on a Mac that keeps filling up:
 
@@ -85,6 +85,26 @@ cp -R device-vitals/skills/device-vitals ~/.agents/skills/    # Codex, Cursor, O
 ```
 
 Then ask your agent "why is my disk full?" or "free up some space".
+
+## Claude Desktop (MCP)
+
+Download `device-vitals.mcpb` from the [latest release](https://github.com/pallaoro/device-vitals/releases/latest)
+and double-click it: Claude Desktop installs it, using the Node it ships with. Then ask Claude
+"why is my disk filling up?". macOS only.
+
+It adds two read-only tools, `vitals_report` and `vitals_space`, which run the same script.
+There is no delete tool on purpose: Claude shows you what could go and the command for it,
+and deleting stays your step.
+
+The first time it measures a folder macOS protects, such as Downloads, macOS asks whether
+Claude may access it. Saying no only leaves that folder out of the list.
+
+Other MCP clients, from a clone:
+
+```bash
+cd mcp && npm ci && cp ../skills/device-vitals/vitals.sh server/
+# then point your client at: node /path/to/device-vitals/mcp/server/index.js
+```
 
 ## What it checks
 

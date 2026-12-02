@@ -1,0 +1,16 @@
+{
+  "name": "device-vitals-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for device-vitals: why a Mac is running out of disk or memory, and what can safely go",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "bundle": "cp ../skills/device-vitals/vitals.sh server/vitals.sh && npm ci --omit=dev && npx -y @anthropic-ai/mcpb@2.1.2 pack . device-vitals.mcpb",
+    "test": "cp ../skills/device-vitals/vitals.sh server/vitals.sh && node test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
+}
