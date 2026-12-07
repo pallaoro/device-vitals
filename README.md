@@ -3,7 +3,7 @@
 Why is this machine running out of disk or memory, and what can safely go?
 
 One read-only shell script for macOS and Linux, an agent skill that tells a coding agent
-(Claude Code, Codex, Cursor, OpenCode, or anything that reads `SKILL.md`) how to act on it
+(Claude Code, Codex, Cursor, OpenCode, Antigravity, or anything that reads `SKILL.md`) how to act on it
 without deleting the wrong thing, and a one-click Claude Desktop extension.
 
 A real run on a Mac that keeps filling up:
@@ -81,7 +81,7 @@ The script never deletes anything.
 ```bash
 git clone https://github.com/pallaoro/device-vitals
 cp -R device-vitals/skills/device-vitals ~/.claude/skills/    # Claude Code
-cp -R device-vitals/skills/device-vitals ~/.agents/skills/    # Codex, Cursor, OpenCode
+cp -R device-vitals/skills/device-vitals ~/.agents/skills/    # Codex, Cursor, OpenCode, Antigravity
 ```
 
 Then ask your agent "why is my disk full?" or "free up some space".
