@@ -81,8 +81,7 @@ The script never deletes anything.
 ```bash
 git clone https://github.com/pallaoro/device-vitals
 cp -R device-vitals/skills/device-vitals ~/.claude/skills/    # Claude Code
-cp -R device-vitals/skills/device-vitals ~/.agents/skills/    # Codex, Cursor, OpenCode
-cp -R device-vitals/skills/device-vitals ~/.gemini/skills/    # Antigravity
+cp -R device-vitals/skills/device-vitals ~/.agents/skills/    # Codex, Cursor, OpenCode, Antigravity
 ```
 
 Then ask your agent "why is my disk full?" or "free up some space".
